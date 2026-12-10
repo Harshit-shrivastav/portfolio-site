@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harshit Shrivastav. Websites, web apps and Android apps.</title>
+<meta name="description" content="Freelance developer building websites, web apps and Android apps end to end. Live work: Mission CS Test Series, Supportly, JotPing, Vane Player.">
+<meta name="theme-color" content="#0A0908">
+<meta property="og:title" content="Harshit Shrivastav. Websites, web apps and Android apps.">
+<meta property="og:description" content="I build and ship websites, web apps and Android apps. Live work includes a CS exam platform, an AI support widget and two Play Store apps.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230A0908'/%3E%3Ctext x='50' y='70' font-family='Helvetica,Arial' font-size='54' font-weight='600' fill='%23E0A458' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0A0908;
+    --panel:#131110;
+    --panel-2:#181514;
+    --text:#F4EFE7;
+    --muted:#A79C8C;
+    --accent:#E0A458;
+    --accent-soft:rgba(224,164,88,.12);
+    --line:rgba(244,239,231,.10);
+    --line-strong:rgba(244,239,231,.18);
+    --max:1080px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:17px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+  .eyebrow{
+    font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 18px
+  }
+  h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.1;font-weight:600}
+  h1{font-size:clamp(2.1rem,8.4vw,4.15rem)}
+  h2{font-size:clamp(1.55rem,5.6vw,2.5rem)}
+  h3{font-size:1.12rem;line-height:1.3}
+  p{margin:0}
+
+  /* top bar */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(10,9,8,.72);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em;text-decoration:none;font-size:15px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+  .bar-cta{
+    text-decoration:none;font-size:14px;font-weight:600;
+    border:1px solid var(--line-strong);border-radius:999px;
+    padding:9px 16px;white-space:nowrap;
+  }
+  .bar-cta:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* hero */
+  .hero{padding:clamp(48px,11vw,96px) 0 clamp(36px,7vw,56px)}
+  .hero h1{max-width:19ch}
+  .hero h1 em{font-style:normal;color:var(--accent)}
+  .lede{color:var(--muted);font-size:clamp(1rem,3.9vw,1.18rem);margin-top:22px;max-width:60ch}
+  .lede strong{color:var(--text);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    text-decoration:none;font-weight:600;font-size:16px;
+    padding:15px 24px;border-radius:12px;border:1px solid transparent;
+    transition:transform .16s ease,background .16s ease,border-color .16s ease;
+  }
+  .btn-primary{background:var(--accent);color:#14100A}
+  .btn-primary:hover{transform:translateY(-1px);background:#EDB56F}
+  .btn-ghost{border-color:var(--line-strong);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .btn span{font-size:15px}
+
+  .facts{
+    display:grid;grid-template-columns:1fr;gap:1px;margin-top:44px;
+    background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden
+  }
+  .fact{background:var(--panel);padding:18px 20px}
+  .fact b{display:block;font-size:15px;font-weight:600}
+  .fact small{color:var(--muted);font-size:13.5px;line-height:1.45;display:block;margin-top:3px}
+
+  section{padding:clamp(44px,9vw,80px) 0}
+  .sec-head{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
+  .sec-head p{color:var(--muted);max-width:56ch;font-size:16px}
+
+  /* work */
+  .cluster{margin-bottom:34px}
+  .cluster-head{display:flex;align-items:baseline;gap:14px;margin:0 0 16px}
+  .cluster-head h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+  .cluster-head span{flex:1;height:1px;background:var(--line)}
+  .cluster-note{color:var(--muted);font-size:15px;margin:-6px 0 18px;max-width:62ch}
+  .work{display:grid;grid-template-columns:1fr;gap:14px}
+  .card{
+    position:relative;background:var(--panel);border:1px solid var(--line);
+    border-radius:16px;padding:24px;
+    transition:border-color .18s ease,background .18s ease,transform .18s ease;
+  }
+  .card:hover{border-color:var(--line-strong);background:var(--panel-2);transform:translateY(-2px)}
+  .tag{
+    display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    font-weight:600;color:var(--accent);background:var(--accent-soft);
+    padding:5px 10px;border-radius:999px;margin-bottom:16px
+  }
+  .card h3{margin-bottom:9px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card .proof{
+    margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:13.5px;color:var(--muted)
+  }
+  .card .proof b{color:var(--text);font-weight:600}
+  .card a.link{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+    color:var(--accent);text-decoration:none;font-weight:600;font-size:15px
+  }
+  .card a.link:hover{text-decoration:underline}
+  .card a.link::after{content:"\2197";font-size:14px}
+  .nolink{color:var(--muted);font-size:13.5px;margin-top:16px;display:block}
+
+  /* services */
+  .serv{display:grid;grid-template-columns:1fr;gap:14px}
+  .serv-item{border-left:2px solid var(--accent);padding:2px 0 2px 18px}
+  .serv-item h3{margin-bottom:6px;font-size:1.02rem}
+  .serv-item p{color:var(--muted);font-size:15px}
+
+  /* about */
+  .about{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(24px,6vw,40px)}
+  .about p{color:var(--muted);font-size:16px;max-width:64ch}
+  .about p + p{margin-top:16px}
+  .about p strong{color:var(--text);font-weight:600}
+
+  /* contact */
+  .contact{text-align:center;padding-bottom:clamp(52px,10vw,88px)}
+  .contact h2{margin-bottom:16px}
+  .contact p{color:var(--muted);max-width:48ch;margin:0 auto}
+  .mail{
+    display:inline-block;margin-top:26px;font-size:clamp(1rem,4.4vw,1.35rem);
+    font-weight:600;color:var(--text);text-decoration:none;
+    border-bottom:1px solid var(--accent);padding-bottom:4px;word-break:break-all
+  }
+  .mail:hover{color:var(--accent)}
+  .contact .btn{margin-top:28px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px}
+  .foot{display:flex;flex-direction:column;gap:10px;font-size:13.5px;color:var(--muted)}
+  .foot a{color:var(--muted);text-decoration:none}
+  .foot a:hover{color:var(--accent)}
+
+  @media (min-width:640px){
+    .facts{grid-template-columns:1fr 1fr}
+    .work{grid-template-columns:1fr 1fr}
+    .serv{grid-template-columns:1fr 1fr;gap:22px 28px}
+    .foot{flex-direction:row;justify-content:space-between;align-items:center}
+  }
+  @media (min-width:980px){
+    .facts{grid-template-columns:repeat(4,1fr)}
+    .work{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Harshit Shrivastav</a>
+    <a class="bar-cta" href="mailto:theharshitshrivastav@outlook.com?subject=Project%20enquiry">Start a project</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="wrap hero">
+    <p class="eyebrow">Freelance developer</p>
+    <h1>Websites, web apps and Android apps, built <em>end to end</em>.</h1>
+    <p class="lede">
+      I am Harshit Shrivastav. I design and build the whole thing myself: the interface, the code,
+      the payments, the deploy. I have shipped <strong>three exam platforms</strong> that take real
+      payments from students, <strong>Supportly</strong>, an AI support widget for websites, and two
+      Android apps in Play closed testing.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:theharshitshrivastav@outlook.com?subject=Project%20enquiry&amp;body=Hi%20Harshit%2C%0A%0AWhat%20I%20need%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0A">Start a project <span aria-hidden="true">&#8594;</span></a>
+      <a class="btn btn-ghost" href="#work">See the work</a>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>Ships to production</b><small>Three live exam platforms taking payments, a SaaS product and two Play Store apps.</small></div>
+      <div class="fact"><b>One person, full stack</b><small>Design, front end, back end, payments and deployment, no handoffs.</small></div>
+      <div class="fact"><b>IIT Madras</b><small>Data science undergraduate, so the data side is not outsourced either.</small></div>
+      <div class="fact"><b>Fixed quote</b><small>Priced after I scope the work, so the number does not move later.</small></div>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Selected work</p>
+        <h2>Things I built, and where they are now</h2>
+        <p>Every link here opens a real site, a real repository or a real release. Nothing on this page is a mockup.</p>
+      </div>
+
+      <div class="cluster">
+        <div class="cluster-head"><h3>Exam platforms</h3><span></span></div>
+        <p class="cluster-note">Three separate platforms for three exam bodies. Each one sells test series, delivers timed mock papers and gets evaluated answer sheets back to students.</p>
+        <div class="work">
+
+          <article class="card">
+            <span class="tag">CS exams</span>
+            <h3>Mission CS Test Series</h3>
+            <p>Mock tests for CS Executive and CS Professional. Students choose their subjects, pay, and get instant access to case based papers evaluated within 24 to 48 hours.</p>
+            <div class="proof"><b>Live, taking payments.</b> missioncstestseries.com</div>
+            <a class="link" href="https://missioncstestseries.com" target="_blank" rel="noopener">Visit the site</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">CS exams</span>
+            <h3>My CS MTP</h3>
+            <p>Test series across all three CS stages: CSEET, Executive and Professional. Chapter wise tests and full syllabus mocks, with performance analytics and answer sheets evaluated by faculty.</p>
+            <div class="proof"><b>Live, taking payments.</b> mycsmtp.com</div>
+            <a class="link" href="https://mycsmtp.com" target="_blank" rel="noopener">Visit the site</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">CA exams</span>
+            <h3>CharteredTeam</h3>
+            <p>CA test series for Foundation, Inter and Final. Five evaluated papers per subject, checked within 24 hours, with doubt support on WhatsApp and enrolment for the May 2027 attempt.</p>
+            <div class="proof"><b>Live, taking payments.</b> charteredteam.in</div>
+            <a class="link" href="https://charteredteam.in" target="_blank" rel="noopener">Visit the site</a>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="cluster">
+        <div class="cluster-head"><h3>Products</h3><span></span></div>
+        <div class="work">
+
+          <article class="card">
+            <span class="tag">Product</span>
+            <h3>Supportly</h3>
+            <p>An AI support widget you add to a site in one line. It reads your pages, answers visitors with a link to the page it used, can act on the site itself, and hands the conversation to a human on Telegram, Discord, email or a webhook.</p>
+            <div class="proof"><b>Live product with a working demo store</b> and paid plans from $0 to $120 a month.</div>
+            <a class="link" href="https://sitebiz.serv00.net/" target="_blank" rel="noopener">Try the demo</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Android app</span>
+            <h3>JotPing</h3>
+            <p>An offline first Markdown notes app. Live formatting as you type, flash cards with study mode, mind maps, a graph of how notes link, tasks collected from any checkbox, and PDF or DOCX export.</p>
+            <div class="proof"><b>In Play closed testing</b> under my studio, RollPing. No account, no ads, no analytics.</div>
+            <a class="link" href="https://rollping.h-s.site/apps/jotping" target="_blank" rel="noopener">See the app</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Android app</span>
+            <h3>Vane Player</h3>
+            <p>A video and music player built around the files already on your phone. Gestures for brightness, volume and speed up to 4x, subtitles, picture in picture, and a music feed that picks what plays next on the device.</p>
+            <div class="proof"><b>In Play closed testing.</b> No ads, no account, no tracking.</div>
+            <a class="link" href="https://rollping.h-s.site/apps/vane-player" target="_blank" rel="noopener">See the app</a>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="cluster">
+        <div class="cluster-head"><h3>Engineering</h3><span></span></div>
+        <div class="work">
+
+          <article class="card">
+            <span class="tag">Browser engine</span>
+            <h3>Ladybird for Android</h3>
+            <p>A working Android browser running on Ladybird's LibWeb engine, which means the browser brings its own rendering engine instead of borrowing the one already on the phone. I built it from upstream source in GitHub Actions and published the signed APK.</p>
+            <div class="proof"><b>331 MB APK, arm64, Android 11 and up.</b> Source and release are public.</div>
+            <a class="link" href="https://github.com/Harshit-shrivastav/ladybird-android/releases/tag/v0.1-android" target="_blank" rel="noopener">See the release</a>
+          </article>
+
+          <article class="card">
+            <span class="tag">Developer tool</span>
+            <h3>patchbay</h3>
+            <p>A command line agent that repairs failing builds. It reproduces the failure, reads the failing files, forms a hypothesis, shows you the diff and asks before applying it, then reruns the tests and records what it learned.</p>
+            <div class="proof"><b>Built and running.</b> Not public yet, so there is no link to give. Ask me for a live demo on a call.</div>
+            <span class="nolink">Private build, demo on request</span>
+          </article>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What I do</p>
+        <h2>Work I take on</h2>
+      </div>
+      <div class="serv">
+        <div class="serv-item">
+          <h3>Websites that sell</h3>
+          <p>Marketing sites, landing pages and online stores. Fast on a phone, built to be found, with the copy and the structure thought through, not just the code.</p>
+        </div>
+        <div class="serv-item">
+          <h3>Web apps and dashboards</h3>
+          <p>Logins, payments, admin panels, databases, the parts that turn a brochure site into something customers actually use. Test series, course platforms and student portals are work I have done three times over.</p>
+        </div>
+        <div class="serv-item">
+          <h3>Android apps</h3>
+          <p>Native apps through to a Play Store release. I have taken two apps through closed testing, signing keys and the Play Console myself.</p>
+        </div>
+        <div class="serv-item">
+          <h3>AI features and automation</h3>
+          <p>Support assistants, chat features and scripts that remove manual work. I run my own AI support product, so this is not theory.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="about">
+        <p class="eyebrow">About</p>
+        <p>I am a data science undergraduate at <strong>IIT Madras</strong> and I run <strong>RollPing</strong>, a small app studio that publishes Android apps on Google Play. Most of what I know comes from shipping: a client platform that takes payments, a product with paying plans, apps that have to pass review.</p>
+        <p>On a project you talk to me, not to a salesperson. I scope the work, give you a fixed quote, build it, and hand over something that runs. If a feature is not worth your money, I will say so before you pay for it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Tell me what you need built</h2>
+      <p>Send a short note with what the site or app has to do, and I will reply with what it takes, how long, and a fixed price.</p>
+      <a class="mail" href="mailto:theharshitshrivastav@outlook.com?subject=Project%20enquiry&amp;body=Hi%20Harshit%2C%0A%0AWhat%20I%20need%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0A">theharshitshrivastav@outlook.com</a>
+      <div>
+        <a class="btn btn-primary" href="mailto:theharshitshrivastav@outlook.com?subject=Project%20enquiry&amp;body=Hi%20Harshit%2C%0A%0AWhat%20I%20need%3A%20%0ABudget%3A%20%0ATimeline%3A%20%0A">Email me <span aria-hidden="true">&#8594;</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>Harshit Shrivastav. Freelance developer, India.</span>
+    <span>
+      <a href="mailto:theharshitshrivastav@outlook.com">Email</a> &nbsp;·&nbsp;
+      <a href="https://github.com/Harshit-shrivastav" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp;
+      <a href="https://rollping.h-s.site" target="_blank" rel="noopener">RollPing</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
